@@ -232,7 +232,7 @@ export class ModelInfoDialog extends ComfyDialog {
 						top: "3px",
 						margin: "0 5px 0 0",
 					},
-					src: "https://civitai.com/favicon.ico",
+					src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23444'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ddd'/%3E%3C/svg%3E",
 				}),
 				$el("span", { textContent: "Civitai: " }),
 			]),
