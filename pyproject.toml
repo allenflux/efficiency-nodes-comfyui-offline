@@ -1,0 +1,15 @@
+[project]
+name = "efficiency-nodes-comfyui-offline"
+description = "Offline-ready, memory-guarded repackaging of efficiency-nodes-comfyui with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.10"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/efficiency-nodes-comfyui-offline"
+Upstream = "https://github.com/jags111/efficiency-nodes-comfyui"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "efficiency-nodes-comfyui (Offline)"
+Icon = ""
