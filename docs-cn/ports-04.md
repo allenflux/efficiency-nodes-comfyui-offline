@@ -1,4 +1,4 @@
-# efficiency-nodes-comfyui · 接线图册
+# Efficiency Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `XY Input: LoRA`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  LoRA"]
-    A["input_mode · COMBO<br/>batch_path · STRING<br/>subdirectories · BOOLEAN<br/>batch_sort · COMBO<br/>另有 154 项"] -->|必填| N
-    B["lora_stack · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: LoRA · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -202,17 +192,7 @@ flowchart LR
 
 工作流标识 `XY Input: LoRA Plot`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  LoRA Plot"]
-    A["input_mode · COMBO<br/>lora_name · COMBO<br/>model_strength · FLOAT<br/>clip_strength · FLOAT<br/>另有 9 项"] -->|必填| N
-    B["lora_stack · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["X · XY<br/>Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: LoRA Plot · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,17 +219,7 @@ flowchart LR
 
 工作流标识 `XY Input: LoRA Stacks`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  LoRA Stacks"]
-    A["node_state · COMBO"] -->|必填| N
-    B["lora_stack_1 · LORA_STACK<br/>lora_stack_2 · LORA_STACK<br/>lora_stack_3 · LORA_STACK<br/>lora_stack_4 · LORA_STACK<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: LoRA Stacks · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -267,15 +237,7 @@ flowchart LR
 
 工作流标识 `XY Input: Manual XY Entry`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Manual XY Entry"]
-    A["plot_type · COMBO<br/>plot_value · STRING"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Manual XY Entry · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -289,15 +251,7 @@ flowchart LR
 
 工作流标识 `XY Input: Prompt S/R`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Prompt S/R"]
-    A["target_prompt · COMBO<br/>search_txt · STRING<br/>replace_count · INT<br/>replace_1 · STRING<br/>另有 48 项"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Prompt S/R · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -361,15 +315,7 @@ flowchart LR
 
 工作流标识 `XY Input: Refiner On/Off`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Refiner On/Off"]
-    A["refine_at_percent · FLOAT"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Refiner On/Off · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -382,15 +328,7 @@ flowchart LR
 
 工作流标识 `XY Input: Sampler/Scheduler`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Sampler/Scheduler"]
-    A["target_parameter · COMBO<br/>input_count · INT<br/>sampler_1 · COMBO<br/>scheduler_1 · COMBO<br/>另有 98 项"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Sampler/Scheduler · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -504,15 +442,7 @@ flowchart LR
 
 工作流标识 `XY Input: Seeds++ Batch`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Seeds++ Batch"]
-    A["batch_count · INT"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Seeds++ Batch · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -525,15 +455,7 @@ flowchart LR
 
 工作流标识 `XY Input: Steps`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  Steps"]
-    A["target_parameter · COMBO<br/>batch_count · INT<br/>first_step · INT<br/>last_step · INT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: Steps · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -555,15 +477,7 @@ flowchart LR
 
 工作流标识 `XY Input: VAE`　·　菜单 `Efficiency Nodes/XY Inputs`
 
-```mermaid
-flowchart LR
-    N["XY Input  VAE"]
-    A["input_mode · COMBO<br/>batch_path · STRING<br/>subdirectories · BOOLEAN<br/>batch_sort · COMBO<br/>另有 52 项"] -->|必填| N
-    N -->|输出| Z["X or Y · XY"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Input: VAE · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

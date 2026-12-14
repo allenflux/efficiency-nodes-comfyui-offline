@@ -1,4 +1,4 @@
-# efficiency-nodes-comfyui · 接线图册
+# Efficiency Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Image Overlay`　·　菜单 `Efficiency Nodes/Image`
 
-```mermaid
-flowchart LR
-    N["Image Overlay"]
-    A["base_image · IMAGE<br/>overlay_image · IMAGE<br/>overlay_resize · COMBO<br/>resize_method · COMBO<br/>另有 7 项"] -->|必填| N
-    B["optional_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Overlay · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,17 +45,7 @@ flowchart LR
 
 工作流标识 `Eff. Loader SDXL`　·　菜单 `Efficiency Nodes/Loaders`
 
-```mermaid
-flowchart LR
-    N["Eff. Loader SDXL"]
-    A["base_ckpt_name · COMBO<br/>base_clip_skip · INT<br/>refiner_ckpt_name · COMBO<br/>refiner_clip_skip · INT<br/>另有 10 项"] -->|必填| N
-    B["lora_stack · LORA_STACK<br/>cnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["SDXL_TUPLE<br/>LATENT<br/>VAE<br/>DEPENDENCIES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Eff. Loader SDXL · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,17 +76,7 @@ flowchart LR
 
 工作流标识 `Efficient Loader`　·　菜单 `Efficiency Nodes/Loaders`
 
-```mermaid
-flowchart LR
-    N["Efficient Loader"]
-    A["ckpt_name · COMBO<br/>vae_name · COMBO<br/>clip_skip · INT<br/>lora_name · COMBO<br/>另有 9 项"] -->|必填| N
-    B["lora_stack · LORA_STACK<br/>cnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CONDITIONING+ · CONDITIONING<br/>CONDITIONING- · CONDITIONING<br/>LATENT<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Efficient Loader · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -139,15 +109,7 @@ flowchart LR
 
 工作流标识 `LoRA Stack to String converter`　·　菜单 `Efficiency Nodes/Misc`
 
-```mermaid
-flowchart LR
-    N["LoRA Stack to String converter"]
-    A["lora_stack · LORA_STACK"] -->|必填| N
-    N -->|输出| Z["LoRA string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoRA Stack to String converter · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -160,15 +122,7 @@ flowchart LR
 
 工作流标识 `Pack SDXL Tuple`　·　菜单 `Efficiency Nodes/Misc`
 
-```mermaid
-flowchart LR
-    N["Pack SDXL Tuple"]
-    A["base_model · MODEL<br/>base_clip · CLIP<br/>base_positive · CONDITIONING<br/>base_negative · CONDITIONING<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["SDXL_TUPLE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Pack SDXL Tuple · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +142,7 @@ flowchart LR
 
 工作流标识 `Unpack SDXL Tuple`　·　菜单 `Efficiency Nodes/Misc`
 
-```mermaid
-flowchart LR
-    N["Unpack SDXL Tuple"]
-    A["sdxl_tuple · SDXL_TUPLE"] -->|必填| N
-    N -->|输出| Z["BASE_MODEL · MODEL<br/>BASE_CLIP · CLIP<br/>BASE_CONDITIONING+ · CONDITIONING<br/>BASE_CONDITIONING- · CONDITIONING<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Unpack SDXL Tuple · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,17 +162,7 @@ flowchart LR
 
 工作流标识 `KSampler (Efficient)`　·　菜单 `Efficiency Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler (Efficient)"]
-    A["model · MODEL<br/>seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 8 项"] -->|必填| N
-    B["optional_vae · VAE<br/>script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CONDITIONING+ · CONDITIONING<br/>CONDITIONING- · CONDITIONING<br/>LATENT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler (Efficient) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -259,17 +195,7 @@ flowchart LR
 
 工作流标识 `KSampler Adv. (Efficient)`　·　菜单 `Efficiency Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler Adv. (Efficient)"]
-    A["model · MODEL<br/>add_noise · COMBO<br/>noise_seed · INT<br/>steps · INT<br/>另有 11 项"] -->|必填| N
-    B["optional_vae · VAE<br/>script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CONDITIONING+ · CONDITIONING<br/>CONDITIONING- · CONDITIONING<br/>LATENT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler Adv. (Efficient) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -305,17 +231,7 @@ flowchart LR
 
 工作流标识 `KSampler SDXL (Eff.)`　·　菜单 `Efficiency Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler SDXL (Eff.)"]
-    A["sdxl_tuple · SDXL_TUPLE<br/>noise_seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 7 项"] -->|必填| N
-    B["optional_vae · VAE<br/>script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["SDXL_TUPLE<br/>LATENT<br/>VAE<br/>IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler SDXL (Eff.) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -345,17 +261,7 @@ flowchart LR
 
 工作流标识 `HighRes-Fix Script`　·　菜单 `Efficiency Nodes/Scripts`
 
-```mermaid
-flowchart LR
-    N["HighRes-Fix Script"]
-    A["upscale_type · COMBO<br/>hires_ckpt_name · COMBO<br/>latent_upscaler · COMBO<br/>pixel_upscaler · COMBO<br/>另有 11 项"] -->|必填| N
-    B["script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["SCRIPT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HighRes-Fix Script · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

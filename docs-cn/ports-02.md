@@ -1,4 +1,4 @@
-# efficiency-nodes-comfyui · 接线图册
+# Efficiency Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Noise Control Script`　·　菜单 `Efficiency Nodes/Scripts`
 
-```mermaid
-flowchart LR
-    N["Noise Control Script"]
-    A["rng_source · COMBO<br/>cfg_denoiser · BOOLEAN<br/>add_seed_noise · BOOLEAN<br/>seed · INT<br/>另有 1 项"] -->|必填| N
-    B["script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["SCRIPT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Noise Control Script · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -49,17 +39,7 @@ flowchart LR
 
 工作流标识 `Tiled Upscaler Script`　·　菜单 `Efficiency Nodes/Scripts`
 
-```mermaid
-flowchart LR
-    N["Tiled Upscaler Script"]
-    A["upscale_by · FLOAT<br/>tile_size · INT<br/>tiling_strategy · COMBO<br/>tiling_steps · INT<br/>另有 5 项"] -->|必填| N
-    B["script · SCRIPT"] -->|可选| N
-    N -->|输出| Z["SCRIPT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tiled Upscaler Script · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -81,17 +61,7 @@ flowchart LR
 
 工作流标识 `XY Plot`　·　菜单 `Efficiency Nodes/Scripts`
 
-```mermaid
-flowchart LR
-    N["XY Plot"]
-    A["grid_spacing · INT<br/>XY_flip · COMBO<br/>Y_label_orientation · COMBO<br/>cache_models · COMBO<br/>另有 1 项"] -->|必填| N
-    B["dependencies · DEPENDENCIES<br/>X · XY<br/>Y · XY"] -->|可选| N
-    N -->|输出| Z["SCRIPT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XY Plot · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,17 +81,7 @@ flowchart LR
 
 工作流标识 `Evaluate Floats`　·　菜单 `Efficiency Nodes/Simple Eval`
 
-```mermaid
-flowchart LR
-    N["Evaluate Floats"]
-    A["python_expression · STRING<br/>print_to_console · COMBO"] -->|必填| N
-    B["a · FLOAT<br/>b · FLOAT<br/>c · FLOAT"] -->|可选| N
-    N -->|输出| Z["INT<br/>FLOAT<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Evaluate Floats · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,17 +102,7 @@ flowchart LR
 
 工作流标识 `Evaluate Integers`　·　菜单 `Efficiency Nodes/Simple Eval`
 
-```mermaid
-flowchart LR
-    N["Evaluate Integers"]
-    A["python_expression · STRING<br/>print_to_console · COMBO"] -->|必填| N
-    B["a · INT<br/>b · INT<br/>c · INT"] -->|可选| N
-    N -->|输出| Z["INT<br/>FLOAT<br/>STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Evaluate Integers · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -173,17 +123,7 @@ flowchart LR
 
 工作流标识 `Evaluate Strings`　·　菜单 `Efficiency Nodes/Simple Eval`
 
-```mermaid
-flowchart LR
-    N["Evaluate Strings"]
-    A["python_expression · STRING<br/>print_to_console · COMBO"] -->|必填| N
-    B["a · STRING<br/>b · STRING<br/>c · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Evaluate Strings · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -202,15 +142,7 @@ flowchart LR
 
 工作流标识 `Simple Eval Examples`　·　菜单 `Efficiency Nodes/Simple Eval`
 
-```mermaid
-flowchart LR
-    N["Simple Eval Examples"]
-    A["models_text · STRING"] -->|必填| N
-    N --> Z["无数据输出端口"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Simple Eval Examples · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -222,17 +154,7 @@ flowchart LR
 
 工作流标识 `Apply ControlNet Stack`　·　菜单 `Efficiency Nodes/Stackers`
 
-```mermaid
-flowchart LR
-    N["Apply ControlNet Stack"]
-    A["positive · CONDITIONING<br/>negative · CONDITIONING"] -->|必填| N
-    B["cnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["CONDITIONING+ · CONDITIONING<br/>CONDITIONING- · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply ControlNet Stack · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -248,17 +170,7 @@ flowchart LR
 
 工作流标识 `Control Net Stacker`　·　菜单 `Efficiency Nodes/Stackers`
 
-```mermaid
-flowchart LR
-    N["Control Net Stacker"]
-    A["control_net · CONTROL_NET<br/>image · IMAGE<br/>strength · FLOAT<br/>start_percent · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["cnet_stack · CONTROL_NET_STACK"] -->|可选| N
-    N -->|输出| Z["CNET_STACK · CONTROL_NET_STACK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Control Net Stacker · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -276,17 +188,7 @@ flowchart LR
 
 工作流标识 `LoRA Stacker`　·　菜单 `Efficiency Nodes/Stackers`
 
-```mermaid
-flowchart LR
-    N["LoRA Stacker"]
-    A["input_mode · COMBO<br/>lora_count · INT<br/>lora_name_1 · COMBO<br/>lora_wt_1 · FLOAT<br/>另有 198 项"] -->|必填| N
-    B["lora_stack · LORA_STACK"] -->|可选| N
-    N -->|输出| Z["LORA_STACK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoRA Stacker · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
