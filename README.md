@@ -1,83 +1,100 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Efficiency Nodes · 复用采样配置，生成多组参数对照图"></h1>
+# Efficiency Nodes
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/120-image-overlay.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把模型、LoRA 和 ControlNet 组合成可复用的采样配置。用高分辨率修复或 XY 参数对比脚本测试不同配置，减少逐条重接工作流的操作。
+## 简介
 
-## 使用示例
+把模型、LoRA 和 ControlNet 组合成可复用的采样配置。
 
-![加载基础模型 → 组合多组微调权重 → 设置横纵轴参数 → 采样生成对照图](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 叠加多个 LoRA，分别调节模型与 CLIP 权重
+- 用 XY 图对比采样器、CFG 或不同模型的结果
+- 通过 `cache_models` 控制模型缓存
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Efficient Loader](docs-cn/ports-01.md#node-3) · `weight_interpretation`  
+  `comfy` · `A1111` · `compel` · `comfy++` · `down_weight`
+- [LoRA Stacker](docs-cn/ports-02.md#node-20) · `input_mode`  
+  `simple` · `advanced`
+- [KSampler (Efficient)](docs-cn/ports-01.md#node-7) · `scheduler`  
+  `simple` · `sgm_uniform` · `karras` · `exponential` · `ddim_uniform` · `beta` · `normal` · `linear_quadratic` · `kl_optimal` · `AYS SD1` · `AYS SDXL` · `AYS SVD` · `GITS`
+- [KSampler (Efficient)](docs-cn/ports-01.md#node-7) · `preview_method`  
+  `auto` · `latent2rgb` · `taesd` · `vae_decoded_only` · `none`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 40 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>用网格比较采样参数</summary>
+
+把基础模型、微调权重和控制网络组合成一组采样配置。用横轴改变采样步数、纵轴改变引导强度，在同一张对照图中查看组合效果。
+
+相关节点　[Efficient Loader](docs-cn/ports-01.md#node-3) · [LoRA Stacker](docs-cn/ports-02.md#node-20) · [XY Plot](docs-cn/ports-02.md#node-13) · [KSampler (Efficient)](docs-cn/ports-01.md#node-7)
+
+![用网格比较采样参数](docs-cn/art/workflow.svg)
+
+![Efficient Loader 接线图](docs-cn/art/node-003.svg)
+
+</details>
+
+<details>
+<summary>叠加半透明色块</summary>
+
+在底图的 `(16, 8)` 位置叠加一个 `32 × 32` 色块，不透明度为 `50%`。
+
+示例节点　[Image Overlay](docs-cn/ports-01.md#node-1)
+
+![叠加半透明色块](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>用 XY 图对比 LoRA 模型与 CLIP 权重</summary>
+
+![用 XY 图对比 LoRA 模型与 CLIP 权重](workflows/XYPlot%20-%20LoRA%20Model%20vs%20Clip%20Strengths.png)
+
+</details>
+
+<details>
+<summary>分块放大海景插画</summary>
+
+![分块放大海景插画](workflows/Tiled%20Upscaler%20Script.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[叠加半透明色块 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/120-image-overlay.json)
+
+预览图尺寸应为 `96 × 64` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.15**　·　**40** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install efficiency-nodes-comfyui-offline@1.0.15 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Image Overlay**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `XY Plot`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Image Overlay](docs-cn/ports-01.md#node-1) | `Image Overlay` | 11 / 1 | `IMAGE` |
-| [Eff. Loader SDXL](docs-cn/ports-01.md#node-2) | `Eff. Loader SDXL` | 14 / 2 | `SDXL_TUPLE` · `LATENT` · `VAE` … |
-| [Efficient Loader](docs-cn/ports-01.md#node-3) | `Efficient Loader` | 13 / 2 | `MODEL` · `CONDITIONING` · `LATENT` … |
-| [LoRA Stack to String converter](docs-cn/ports-01.md#node-4) | `LoRA Stack to String converter` | 1 / 0 | `STRING` |
-| [Pack SDXL Tuple](docs-cn/ports-01.md#node-5) | `Pack SDXL Tuple` | 8 / 0 | `SDXL_TUPLE` |
-| [Unpack SDXL Tuple](docs-cn/ports-01.md#node-6) | `Unpack SDXL Tuple` | 1 / 0 | `MODEL` · `CLIP` · `CONDITIONING` |
-| [KSampler (Efficient)](docs-cn/ports-01.md#node-7) | `KSampler (Efficient)` | 12 / 2 | `MODEL` · `CONDITIONING` · `LATENT` … |
-| [KSampler Adv. (Efficient)](docs-cn/ports-01.md#node-8) | `KSampler Adv. (Efficient)` | 15 / 2 | `MODEL` · `CONDITIONING` · `LATENT` … |
-| [KSampler SDXL (Eff.)](docs-cn/ports-01.md#node-9) | `KSampler SDXL (Eff.)` | 11 / 2 | `SDXL_TUPLE` · `LATENT` · `VAE` … |
-| [HighRes-Fix Script](docs-cn/ports-01.md#node-10) | `HighRes-Fix Script` | 15 / 1 | `SCRIPT` |
-| [Noise Control Script](docs-cn/ports-02.md#node-11) | `Noise Control Script` | 5 / 1 | `SCRIPT` |
-| [Tiled Upscaler Script](docs-cn/ports-02.md#node-12) | `Tiled Upscaler Script` | 9 / 1 | `SCRIPT` |
-| [XY Plot](docs-cn/ports-02.md#node-13) | `XY Plot` | 5 / 3 | `SCRIPT` |
-| [Evaluate Floats](docs-cn/ports-02.md#node-14) | `Evaluate Floats` | 2 / 3 | `INT` · `FLOAT` · `STRING` |
-| [Evaluate Integers](docs-cn/ports-02.md#node-15) | `Evaluate Integers` | 2 / 3 | `INT` · `FLOAT` · `STRING` |
-| [Evaluate Strings](docs-cn/ports-02.md#node-16) | `Evaluate Strings` | 2 / 3 | `STRING` |
-| [Simple Eval Examples](docs-cn/ports-02.md#node-17) | `Simple Eval Examples` | 1 / 0 | 无输出端口 |
-| [Apply ControlNet Stack](docs-cn/ports-02.md#node-18) | `Apply ControlNet Stack` | 2 / 1 | `CONDITIONING` |
-| [Control Net Stacker](docs-cn/ports-02.md#node-19) | `Control Net Stacker` | 5 / 1 | `CONTROL_NET_STACK` |
-| [LoRA Stacker](docs-cn/ports-02.md#node-20) | `LoRA Stacker` | 202 / 1 | `LORA_STACK` |
-| [Join XY Inputs of Same Type](docs-cn/ports-03.md#node-21) | `Join XY Inputs of Same Type` | 2 / 0 | `XY` |
-| [Manual XY Entry Info](docs-cn/ports-03.md#node-22) | `Manual XY Entry Info` | 1 / 0 | 无输出端口 |
-| [XY Input: Add/Return Noise](docs-cn/ports-03.md#node-23) | `XY Input: Add/Return Noise` | 1 / 0 | `XY` |
-| [XY Input: Aesthetic Score](docs-cn/ports-03.md#node-24) | `XY Input: Aesthetic Score` | 4 / 0 | `XY` |
-| [XY Input: CFG Scale](docs-cn/ports-03.md#node-25) | `XY Input: CFG Scale` | 3 / 0 | `XY` |
-| [XY Input: Checkpoint](docs-cn/ports-03.md#node-26) | `XY Input: Checkpoint` | 157 / 0 | `XY` |
-| [XY Input: Clip Skip](docs-cn/ports-03.md#node-27) | `XY Input: Clip Skip` | 4 / 0 | `XY` |
-| [XY Input: Control Net](docs-cn/ports-03.md#node-28) | `XY Input: Control Net` | 13 / 1 | `XY` |
-| [XY Input: Control Net Plot](docs-cn/ports-03.md#node-29) | `XY Input: Control Net Plot` | 12 / 1 | `XY` |
-| [XY Input: Denoise](docs-cn/ports-03.md#node-30) | `XY Input: Denoise` | 3 / 0 | `XY` |
-| [XY Input: LoRA](docs-cn/ports-04.md#node-31) | `XY Input: LoRA` | 158 / 1 | `XY` |
-| [XY Input: LoRA Plot](docs-cn/ports-04.md#node-32) | `XY Input: LoRA Plot` | 13 / 1 | `XY` |
-| [XY Input: LoRA Stacks](docs-cn/ports-04.md#node-33) | `XY Input: LoRA Stacks` | 1 / 5 | `XY` |
-| [XY Input: Manual XY Entry](docs-cn/ports-04.md#node-34) | `XY Input: Manual XY Entry` | 2 / 0 | `XY` |
-| [XY Input: Prompt S/R](docs-cn/ports-04.md#node-35) | `XY Input: Prompt S/R` | 52 / 0 | `XY` |
-| [XY Input: Refiner On/Off](docs-cn/ports-04.md#node-36) | `XY Input: Refiner On/Off` | 1 / 0 | `XY` |
-| [XY Input: Sampler/Scheduler](docs-cn/ports-04.md#node-37) | `XY Input: Sampler/Scheduler` | 102 / 0 | `XY` |
-| [XY Input: Seeds++ Batch](docs-cn/ports-04.md#node-38) | `XY Input: Seeds++ Batch` | 1 / 0 | `XY` |
-| [XY Input: Steps](docs-cn/ports-04.md#node-39) | `XY Input: Steps` | 10 / 0 | `XY` |
-| [XY Input: VAE](docs-cn/ports-04.md#node-40) | `XY Input: VAE` | 56 / 0 | `XY` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
